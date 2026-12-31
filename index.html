@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Revelion 2027</title>
+<meta name="claude:search" content="Numărătoare inversă până la Anul Nou 2027. După miezul nopții apare o animație cu artificii și mesajul La mulți ani.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;--bg:#eef0fb;--fg:#1b1650;--hot:#c2185b;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#110d33;--fg:#f4efff;--hot:#ffc857;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#110d33;--fg:#f4efff;--hot:#ffc857;color-scheme:dark}
+html,body{height:100%;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--fg);font-family:Unbounded,system-ui,sans-serif;display:grid;place-items:center;text-align:center;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;padding:16px;width:100%;box-sizing:border-box}
+h1{font-size:clamp(1.1rem,5vw,2rem);font-weight:400;margin:0 0 2rem}
+#t{display:flex;justify-content:center;gap:clamp(10px,4vw,48px)}
+#t b{display:block;font-size:clamp(2.2rem,11vw,7rem);font-weight:800;color:var(--hot);font-variant-numeric:tabular-nums}
+#t span{font-size:clamp(.65rem,2.5vw,1rem)}
+#w h2{font-size:clamp(2.5rem,13vw,8rem);margin:0;color:var(--hot);animation:pop 1.2s cubic-bezier(.2,1.6,.4,1) both}
+#w p{font-size:clamp(1.3rem,6vw,3rem)}
+@keyframes pop{from{transform:scale(0)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#w h2{animation:none}canvas{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+<section id="n"><h1>Mai e puțin până la 2027</h1><div id="t"></div></section>
+<section id="w" hidden><h2>La mulți ani!</h2><p>Bine ai venit, 2027 🎉</p></section>
+</main>
+<script>
+const target=location.hash==='#test'?Date.now()+5000:new Date(2027,0,1).getTime();
+const c=document.getElementById('c'),x=c.getContext('2d');
+let P=[],party=false,last=0;
+function size(){c.width=innerWidth;c.height=innerHeight}
+addEventListener('resize',size);size();
+function boom(px,py){const h=Math.random()*360;for(let i=0;i<90;i++){const a=Math.random()*7,s=Math.random()*5+1;P.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,h})}}
+function draw(t){
+ x.clearRect(0,0,c.width,c.height);
+ if(t-last>450){last=t;boom(Math.random()*c.width,Math.random()*c.height*.7)}
+ P=P.filter(p=>p.l>0);
+ for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.98;p.l-=.012;x.fillStyle=`hsla(${p.h},95%,58%,${Math.max(p.l,0)})`;x.beginPath();x.arc(p.x,p.y,2.5,0,7);x.fill()}
+ requestAnimationFrame(draw);
+}
+addEventListener('pointerdown',e=>{if(party)boom(e.clientX,e.clientY)});
+function tick(){
+ const d=Math.ceil((target-Date.now())/1000);
+ if(d<=0){if(!party){party=true;n.hidden=true;w.hidden=false;requestAnimationFrame(draw)}return}
+ const v=[[Math.floor(d/86400),'zile'],[Math.floor(d/3600)%24,'ore'],[Math.floor(d/60)%60,'minute'],[d%60,'secunde']];
+ document.getElementById('t').innerHTML=v.filter((u,i)=>i||u[0]).map(u=>`<div><b>${String(u[0]).padStart(2,'0')}</b><span>${u[1]}</span></div>`).join('');
+ setTimeout(tick,250);
+}
+const n=document.getElementById('n'),w=document.getElementById('w');
+tick();
+</script>
+</body>
+</html>

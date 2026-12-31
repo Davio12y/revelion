@@ -20,17 +20,19 @@ h1{font-size:clamp(1.1rem,5vw,2rem);font-weight:400;margin:0 0 2rem}
 #t b{display:block;font-size:clamp(2.2rem,11vw,7rem);font-weight:800;color:var(--hot);font-variant-numeric:tabular-nums}
 #t span{font-size:clamp(.65rem,2.5vw,1rem)}
 #w h2{font-size:clamp(2.5rem,13vw,8rem);margin:0;color:var(--hot);animation:pop 1.2s cubic-bezier(.2,1.6,.4,1) both}
-#w p{font-size:clamp(1.3rem,6vw,3rem)}
+#w p{font-size:clamp(1.2rem,5.5vw,2.6rem);line-height:1.5;min-height:4.5em}
+#u{animation:urare .8s ease-out both}
+@keyframes urare{from{opacity:0;transform:translateY(30px) scale(.8)}}
 @keyframes pop{from{transform:scale(0)}}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){#w h2{animation:none}canvas{display:none}}
+@media (prefers-reduced-motion:reduce){#w h2,#u{animation:none}canvas{display:none}}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <main>
 <section id="n"><h1>Mai e puțin până la 2027</h1><div id="t"></div></section>
-<section id="w" hidden><h2>La mulți ani!</h2><p>Bine ai venit, 2027 🎉</p></section>
+<section id="w" hidden><h2>La mulți ani!</h2><p id="u">Bine ai venit, 2027 🎉</p></section>
 </main>
 <script>
 const target=location.hash==='#test'?Date.now()+5000:new Date(2027,0,1).getTime();
@@ -47,9 +49,12 @@ function draw(t){
  requestAnimationFrame(draw);
 }
 addEventListener('pointerdown',e=>{if(party)boom(e.clientX,e.clientY)});
+const urari=['Sănătate și multă fericire! 🥂','Să ți se îndeplinească toate dorințele ✨','Un an plin de bucurii și reușite 🏆','Noroc, iubire și zâmbete ❤️','Să fie cel mai frumos an de până acum 🎆','Bine ai venit, 2027 🎉'];
+let k=0;
+function urare(){const u=document.getElementById('u');u.textContent=urari[k++%urari.length];u.style.animation='none';u.offsetWidth;u.style.animation=''}
 function tick(){
  const d=Math.ceil((target-Date.now())/1000);
- if(d<=0){if(!party){party=true;n.hidden=true;w.hidden=false;requestAnimationFrame(draw)}return}
+ if(d<=0){if(!party){party=true;n.hidden=true;w.hidden=false;requestAnimationFrame(draw);setInterval(urare,2800)}return}
  const v=[[Math.floor(d/86400),'zile'],[Math.floor(d/3600)%24,'ore'],[Math.floor(d/60)%60,'minute'],[d%60,'secunde']];
  document.getElementById('t').innerHTML=v.filter((u,i)=>i||u[0]).map(u=>`<div><b>${String(u[0]).padStart(2,'0')}</b><span>${u[1]}</span></div>`).join('');
  setTimeout(tick,250);

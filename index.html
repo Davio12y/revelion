@@ -25,7 +25,8 @@ h1{font-size:clamp(1.1rem,5vw,2rem);font-weight:400;margin:0 0 2rem}
 @keyframes urare{from{opacity:0;transform:translateY(30px) scale(.8)}}
 @keyframes pop{from{transform:scale(0)}}
 [hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){#w h2,#u{animation:none}canvas{display:none}}
+.f{position:fixed;top:0;left:0;pointer-events:none;font-size:2.4rem;animation:zbor linear infinite both}
+@keyframes zbor{from{transform:translateY(110vh) rotate(-20deg)}to{transform:translateY(-15vh) rotate(20deg)}}
 </style>
 </head>
 <body>
@@ -37,13 +38,14 @@ h1{font-size:clamp(1.1rem,5vw,2rem);font-weight:400;margin:0 0 2rem}
 <script>
 const target=location.hash==='#test'?Date.now()+5000:new Date(2027,0,1).getTime();
 const c=document.getElementById('c'),x=c.getContext('2d');
-let P=[],party=false,last=0;
+let R=[],P=[],party=false,last=0;
 function size(){c.width=innerWidth;c.height=innerHeight}
 addEventListener('resize',size);size();
 function boom(px,py){const h=Math.random()*360;for(let i=0;i<90;i++){const a=Math.random()*7,s=Math.random()*5+1;P.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1,h})}}
 function draw(t){
  x.clearRect(0,0,c.width,c.height);
- if(t-last>450){last=t;boom(Math.random()*c.width,Math.random()*c.height*.7)}
+ if(t-last>400){last=t;R.push({x:Math.random()*c.width,y:c.height,to:c.height*(.08+Math.random()*.55)})}
+ R=R.filter(r=>{r.y-=11;x.fillStyle='#ffb300';x.fillRect(r.x-2,r.y,4,18);if(r.y>r.to)return true;boom(r.x,r.y);return false});
  P=P.filter(p=>p.l>0);
  for(const p of P){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.98;p.l-=.012;x.fillStyle=`hsla(${p.h},95%,58%,${Math.max(p.l,0)})`;x.beginPath();x.arc(p.x,p.y,2.5,0,7);x.fill()}
  requestAnimationFrame(draw);
@@ -52,9 +54,10 @@ addEventListener('pointerdown',e=>{if(party)boom(e.clientX,e.clientY)});
 const urari=['Sănătate și multă fericire! 🥂','Să ți se îndeplinească toate dorințele ✨','Un an plin de bucurii și reușite 🏆','Noroc, iubire și zâmbete ❤️','Să fie cel mai frumos an de până acum 🎆','Bine ai venit, 2027 🎉'];
 let k=0;
 function urare(){const u=document.getElementById('u');u.textContent=urari[k++%urari.length];u.style.animation='none';u.offsetWidth;u.style.animation=''}
+function petrecere(){const e=['🎈','🎉','🥂','✨','🎊','🍾','⭐'];for(let i=0;i<28;i++){const d=document.createElement('div');d.className='f';d.textContent=e[i%e.length];d.style.left=Math.random()*92+'vw';d.style.animationDuration=4+Math.random()*5+'s';d.style.animationDelay=Math.random()*4+'s';document.body.prepend(d)}}
 function tick(){
  const d=Math.ceil((target-Date.now())/1000);
- if(d<=0){if(!party){party=true;n.hidden=true;w.hidden=false;requestAnimationFrame(draw);setInterval(urare,2800)}return}
+ if(d<=0){if(!party){party=true;n.hidden=true;w.hidden=false;requestAnimationFrame(draw);setInterval(urare,2800);petrecere()}return}
  const v=[[Math.floor(d/86400),'zile'],[Math.floor(d/3600)%24,'ore'],[Math.floor(d/60)%60,'minute'],[d%60,'secunde']];
  document.getElementById('t').innerHTML=v.filter((u,i)=>i||u[0]).map(u=>`<div><b>${String(u[0]).padStart(2,'0')}</b><span>${u[1]}</span></div>`).join('');
  setTimeout(tick,250);

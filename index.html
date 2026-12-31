@@ -27,13 +27,32 @@ h1{font-size:clamp(1.1rem,5vw,2rem);font-weight:400;margin:0 0 2rem}
 [hidden]{display:none!important}
 .f{position:fixed;top:0;left:0;pointer-events:none;font-size:2.4rem;animation:zbor linear infinite both}
 @keyframes zbor{from{transform:translateY(110vh) rotate(-20deg)}to{transform:translateY(-15vh) rotate(20deg)}}
+#s{display:block;width:min(100%,520px);max-height:40vh;margin:0 auto}
+.cap{animation:cap 3s ease-in-out infinite alternate}.c2{animation-delay:-1.5s}
+@keyframes cap{to{transform:translateY(-4px)}}
+.brat{animation:toast 1.6s ease-in-out infinite alternate}.b2{animation-name:toast2}
+@keyframes toast{to{transform:translate(5px,-9px)}}
+@keyframes toast2{to{transform:translate(-5px,-9px)}}
+#w h2{font-size:clamp(2rem,min(11vw,11vh),6rem)}
+#w p{font-size:clamp(1rem,min(5vw,3.5vh),2rem);margin:.6rem 0}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <main>
 <section id="n"><h1>Mai e puțin până la 2027</h1><div id="t"></div></section>
-<section id="w" hidden><h2>La mulți ani!</h2><p id="u">Bine ai venit, 2027 🎉</p></section>
+<section id="w" hidden><h2>La mulți ani!</h2><p id="u">Bine ai venit, 2027 🎉</p>
+<svg id="s" viewBox="0 0 400 210" aria-label="Doi prieteni pe o bancă, cu șampanie, privind artificiile">
+<rect y="192" width="400" height="18" fill="#2e7d5b"/>
+<g class="cap"><circle cx="150" cy="70" r="24" fill="#5d3a1a"/></g>
+<path d="M118 160q0-70 32-70t32 70z" fill="#e0527a"/>
+<g class="cap c2"><circle cx="250" cy="65" r="24" fill="#26201d"/></g>
+<path d="M216 160q0-76 34-76t34 76z" fill="#3f7fd9"/>
+<g class="brat"><path d="M170 115l20-6" stroke="#e0527a" stroke-width="13" stroke-linecap="round"/><g transform="translate(192 104) rotate(14)"><path d="M-7-34h14l-3 22q-4 6-8 0z" fill="#ffd54f" stroke="#fff" stroke-width="2"/><path d="M0-9V8M-7 8H7" stroke="#fff" stroke-width="2"/></g></g>
+<g class="brat b2"><path d="M229 112l-20-4" stroke="#3f7fd9" stroke-width="13" stroke-linecap="round"/><g transform="translate(207 103) rotate(-14)"><path d="M-7-34h14l-3 22q-4 6-8 0z" fill="#ffd54f" stroke="#fff" stroke-width="2"/><path d="M0-9V8M-7 8H7" stroke="#fff" stroke-width="2"/></g></g>
+<g fill="#a0622d" stroke="#5b3413" stroke-width="2"><rect x="80" y="125" width="240" height="14" rx="5"/><rect x="80" y="145" width="240" height="14" rx="5"/><rect x="75" y="163" width="250" height="12" rx="4"/><path d="M90 175h12v22H90zM298 175h12v22h-12z"/></g>
+</svg>
+</section>
 </main>
 <script>
 const target=location.hash==='#test'?Date.now()+5000:new Date(2027,0,1).getTime();
